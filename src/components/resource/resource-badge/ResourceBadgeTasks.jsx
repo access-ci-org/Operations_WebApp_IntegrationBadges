@@ -6,7 +6,7 @@ import {useContext, useState} from "react";
 import Accordion from "react-bootstrap/Accordion";
 import {HtmlToReact} from "../../util/text-editors.jsx";
 import {getAvailableTransitions, TASK_WORKFLOW} from "../../../contexts/Workflows.js";
-import {useRoles} from "../../../contexts/PermissionContext.jsx";
+import {useUser} from "../../../contexts/UserContext.jsx";
 import {useBadges} from "../../../contexts/BadgeContext.jsx";
 import {useDialogs} from "../../../contexts/DialogContext.jsx";
 import RequiredStatus from "../../status/RequiredStatus.jsx";
@@ -16,7 +16,7 @@ function TaskAccordionHeader({resourceId, roadmapId, badgeId, badge, task, event
     const decoratedOnClick = useAccordionButton(eventKey);
 
     const {getResource, setResourceRoadmapBadgeTaskWorkflowStatus} = useResources();
-    const {getAuthorizedRoles} = useRoles();
+    const {getAuthorizedRoles} = useUser();
     const {showErrorDialog} = useDialogs();
 
     const resource = getResource({resourceId});

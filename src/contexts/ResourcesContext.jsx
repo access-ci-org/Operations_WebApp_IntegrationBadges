@@ -7,7 +7,7 @@ import {useTasks} from "./TaskContext";
 import {useRoadmaps} from "./RoadmapContext.jsx";
 import {authorizedDashboardAxiosInstance, dashboardAxiosInstance} from "./auth/DashboardAuthenticator.js";
 import {BADGE_WORKFLOW, getAvailableTransitions} from "./Workflows.js";
-import {useRoles} from "./PermissionContext.jsx";
+import {useUser} from "./UserContext.jsx";
 
 /** @type {React.Context<ReturnType<typeof useResourcesValues> | null>} */
 const ResourcesContext = createContext(null);
@@ -15,7 +15,7 @@ const ResourcesContext = createContext(null);
 export const useResources = () => useContext(ResourcesContext);
 
 function useResourcesValues() {
-    const {getAuthorizedRoles} = useRoles();
+    const {getAuthorizedRoles} = useUser();
     const {getBadge} = useBadges();
     const {getTask} = useTasks();
     const {getOrganization} = useOrganizations();

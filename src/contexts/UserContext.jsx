@@ -1,66 +1,54 @@
 import React, {createContext, useContext, useReducer} from 'react';
 import DefaultReducer from "./reducers/DefaultReducer";
-import {authorizedDashboardAxiosInstanceWithoutRedirect} from "./auth/DashboardAuthenticator.js";
 
 
-/** @type {React.Context<ReturnType<typeof useRolesValues> | null>} */
-const RolesContext = createContext(null);
+/** @type {React.Context<ReturnType<typeof useUserValues> | null>} */
+const UserContext = createContext(null);
 
-export const useRoles = () => useContext(RolesContext);
+export const useUser = () => useContext(UserContext);
 
-function useRolesValues() {
+function useUserValues() {
     const [roleMap, setRoleMap] = useReducer(DefaultReducer, {});
-    const [authenticated, setAuthenticated] = useReducer(DefaultReducer, false);
+    const [authenticatedUser, setAuthenticatedUser] = useReducer(DefaultReducer, false);
 
-    const fetchRoles = async () => {
+    const fetchCurrentUserInfo = async () => {
         try {
-            const response = await authorizedDashboardAxiosInstanceWithoutRedirect.get('/roles');
+            const response = await authorizedOperationsApiInstanceWithoutRedirect.get('/user_info/v1');
+
             // const response = {
             //     "data": {
             //         "results": {
+            //             "id": 34,
+            //             "username": "ddesilva",
+            //             "email": "dinsdesi@iu.edu",
+            //             "first_name": "Dinuka",
+            //             "last_name": "De Silva",
+            //             "is_active": true,
+            //             "last_login": "2026-12-07T16:26:55.449528Z",
+            //             "date_joined": "2024-05-30T17:28:15Z",
             //             "roles": [
             //                 {
-            //                     "role": "coordinator",
+            //                     "role": "all.staff",
             //                     "info_groupids": [
-            //                         "cloudbank.access-ci.org",
-            //                         "osg.access-ci.org",
-            //                         "repacss.ttu.access-ci.org"
+            //                         "access-ci.org",
+            //                         "access-ci.org",
+            //                         "access-ci.org"
             //                     ],
-            //                     "info_resourceids": [
-            //                         "cloudbank.access-ci.org",
-            //                         "cloudbank-classroom.access-ci.org",
-            //                         "grid1.osg.access-ci.org",
-            //                         "repacss-cpu.ttu.access-ci.org",
-            //                         "repacss-gpu.ttu.access-ci.org",
-            //                         "repacss-storage.ttu.access-ci.org"
-            //                     ],
-            //                     "roles": [
-            //                         "coordinator_cloudbank.access-ci.org",
-            //                         "coordinator_osg.access-ci.org",
-            //                         "coordinator_repacss.ttu.access-ci.org"
+            //                     "info_resourceids": [],
+            //                     "permissions": [
+            //                         "all.staff_access-ci.org",
+            //                         "all.staff_access-ci.org",
+            //                         "all.staff_access-ci.org"
             //                     ]
             //                 },
             //                 {
-            //                     "role": "implementer",
-            //                     "info_groupids": [
-            //                         "cloudbank.access-ci.org",
-            //                         "sage.northwestern.edu"
-            //                     ],
-            //                     "info_resourceids": [
-            //                         "cloudbank.access-ci.org",
-            //                         "cloudbank-classroom.access-ci.org",
-            //                         "sage.northwestern.edu"
-            //                     ],
-            //                     "roles": [
-            //                         "implementer_cloudbank.access-ci.org",
-            //                         "implementer_sage.northwestern.edu"
-            //                     ]
+            //                     "role": "badge.maintainer"
             //                 },
             //                 {
-            //                     "role": "roadmap.maintainer",
+            //                     "role": "concierge"
             //                 },
             //                 {
-            //                     "role": "badge.maintainer",
+            //                     "role": "roadmap.maintainer"
             //                 }
             //             ]
             //         },
@@ -68,7 +56,7 @@ function useRolesValues() {
             //     }
             // };
 
-            setAuthenticated(true);
+            setAuthenticatedUser(response.data.results);
 
             const _rolesMap = {};
 
@@ -93,7 +81,7 @@ function useRolesValues() {
 
             return response.data.results;
         } catch (error) {
-            setAuthenticated(false);
+            setAuthenticatedUser(false);
 
             console.log(error);
 
@@ -105,7 +93,7 @@ function useRolesValues() {
      * @returns {boolean}
      */
     const isAuthenticated = () => {
-        return !!authenticated;
+        return !!authenticatedUser;
     }
 
     /**
@@ -153,16 +141,23 @@ function useRolesValues() {
         return authorizedRoles;
     };
 
-    return {roleMap, fetchRoles: fetchRoles, isAuthenticated, hasPermission, getAuthorizedRoles};
+    /**
+     * @returns {Object}
+     */
+    const getCurrentUserInfo = () => {
+        return authenticatedUser;
+    };
+
+    return {roleMap, fetchCurrentUserInfo, isAuthenticated, hasPermission, getAuthorizedRoles, getCurrentUserInfo};
 }
 
 
-export const RolesProvider = ({children}) => {
-    const values = useRolesValues();
+export const UserProvider = ({children}) => {
+    const values = useUserValues();
 
     return (
-        <RolesContext.Provider value={values}>
+        <UserContext.Provider value={values}>
             {children}
-        </RolesContext.Provider>
+        </UserContext.Provider>
     );
 };

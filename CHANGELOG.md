@@ -8,6 +8,10 @@ The general format of entries is:
     - `/<webapp path 1>/<1>`
     - `/<webapp path 2>/<2>`
 
+## v1.27.0 2026-12-10 dinukadesilva
+
+1. [fix] Enabling the user details to pre-populated on the support tickets (CTT-1148)
+
 ## v1.26.2 2026-11-03 dinukadesilva
 
 1. [fix] Color contrast fixes in "How Do I Integrate My Resource into ACCESS?" page (CTT-1150)

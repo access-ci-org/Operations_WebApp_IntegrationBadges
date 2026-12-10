@@ -1,13 +1,16 @@
 // https://support.atlassian.com/jira-service-management-cloud/docs/available-custom-fields-for-team-managed-service-projects/
+import {useUser} from "../../contexts/UserContext.jsx";
+import {Link} from "react-router-dom";
+import React from "react";
+
 const JSM_ticket_summary_text_limit = 255;
 const JSM_ticket_description_text_limit = 2000;
 
 const JSM_ticket_description_variable_text_limit = 500;
 
-function getResourcePermissionTicketObject({resource, resourceGroup, roles}) {
-    return {
-        "summary": `Request permission for ${resourceGroup.group_descriptive_name} Resource Group (for ${resource.short_name})`,
-        "description": `
+export function ResourcePermissionTicketUrl({resource, resourceGroup, roles, children}) {
+    const summary = `Request permission for ${resourceGroup.group_descriptive_name} Resource Group (for ${resource.short_name})`;
+    const description = `
 I am a staff working/collaborating with ACCESS Resource Integration workflows. Permission to the **${resourceGroup.group_descriptive_name}** resource group is required to continue work on the specific **${resource.short_name}** resource roadmap. The specific page I’m looking at is linked below.
 
    <-- please include more information here -->
@@ -20,11 +23,14 @@ I am a staff working/collaborating with ACCESS Resource Integration workflows. P
 
 **Requested Role**: ${getRolesListString(roles)} (either one of the roles)
 
-**Timestamp**: ${new Date().toString()}`
-    }
+**Timestamp**: ${new Date().toString()}`;
+
+    return <InternalACCESSResourceProviderRequestUrl summary={summary} description={description}>
+        {children}
+    </InternalACCESSResourceProviderRequestUrl>;
 }
 
-function getApiRequestFailingTicketObject({error}) {
+export function ApiRequestFailingTicketUrl({error, children}) {
     // const requestUrl = error.config?.url || 'Unknown';
     // const requestUrl = error.request?.responseURL || 'Unknown';
     const requestUrl = error.config?.baseURL
@@ -51,9 +57,8 @@ function getApiRequestFailingTicketObject({error}) {
         response = JSON.stringify(error.response?.data || 'None (Connection failed or was blocked)');
     }
 
-    return {
-        "summary": `[Bug] Integration Dashboard ${responseStatusCode} Error - API Request Failure`,
-        "description": `
+    const summary = `[Bug] Integration Dashboard ${responseStatusCode} Error - API Request Failure`;
+    const description = `
 I am a staff member working/collaborating with the Integration Dashboard. I’m unable to continue my work because some parts of the application are experiencing errors due to failing API requests returning ${responseStatusCode} ${responseStatusText}  status codes.
 
    <-- please include more information here -->
@@ -72,14 +77,16 @@ I am a staff member working/collaborating with the Integration Dashboard. I’m 
 
 **Error Stack**: ${error.stack.substring(0, JSM_ticket_description_variable_text_limit)}
 
-**Timestamp**: ${new Date().toString()}`
-    }
+**Timestamp**: ${new Date().toString()}`;
+
+    return <InternalACCESSResourceProviderRequestUrl summary={summary} description={description}>
+        {children}
+    </InternalACCESSResourceProviderRequestUrl>;
 }
 
-function getApplicationErrorTicketObject({error}) {
-    return {
-        "summary": `[Bug] Integration Dashboard Application Error`,
-        "description": `
+export function ApplicationErrorTicketUrl({error, children}) {
+    const summary = `[Bug] Integration Dashboard Application Error`;
+    const description = `
 I am a staff member working/collaborating with the Integration Dashboard. I’m unable to continue my work because some parts of the application are experiencing errors.
 
    <-- please include more information here -->
@@ -88,15 +95,18 @@ I am a staff member working/collaborating with the Integration Dashboard. I’m 
 
 **Error Stack**: ${error.stack.substring(0, JSM_ticket_description_variable_text_limit)}
 
-**Timestamp**: ${new Date().toString()}`,
-    }
+**Timestamp**: ${new Date().toString()}`;
+
+    return <InternalACCESSResourceProviderRequestUrl summary={summary} description={description}>
+        {children}
+    </InternalACCESSResourceProviderRequestUrl>;
 }
 
-export const JSM_TICKET_TEMPLATE = {
-    RESOURCE_PERMISSION: getResourcePermissionTicketObject,
-    API_REQUEST_FAILING: getApiRequestFailingTicketObject,
-    APPLICATION_ERROR: getApplicationErrorTicketObject
-};
+// export const JSM_TICKET_TEMPLATE = {
+//     RESOURCE_PERMISSION: getResourcePermissionTicketObject,
+//     API_REQUEST_FAILING: getApiRequestFailingTicketObject,
+//     APPLICATION_ERROR: getApplicationErrorTicketObject
+// };
 
 function getRolesListString(roles) {
     if (!roles) return "NA";
@@ -112,9 +122,11 @@ function getRolesListString(roles) {
 }
 
 
-export function getInternalACCESSResourceProviderRequestUrl(jsmTicketType, args) {
+function InternalACCESSResourceProviderRequestUrl({summary, description, children}) {
 
-    let {summary, description} = jsmTicketType(args);
+    const {getCurrentUserInfo} = useUser()
+
+    const currentUserInfo = getCurrentUserInfo();
 
     let ticketCreationUrl = "https://access-ci.atlassian.net/servicedesk/customer/portal/2/group/3/create/32";
 
@@ -129,5 +141,18 @@ export function getInternalACCESSResourceProviderRequestUrl(jsmTicketType, args)
     ticketCreationUrl += `?summary=${summary}&description=${description}`;
     ticketCreationUrl += "&customfield_10116=11129" // "ACCESS Operational Support Issues" --> "Resource Integration"
 
-    return ticketCreationUrl;
+    if (currentUserInfo) {
+        let reporter = encodeURIComponent(currentUserInfo.email).substring(0, 50);
+        ticketCreationUrl += `&reporter=${reporter}`; // Reporter
+
+        let ACCESSID = encodeURIComponent(currentUserInfo.username).substring(0, 50);
+        ticketCreationUrl += `&customfield_10103=${ACCESSID}`; // ACCESS ID
+
+        let name = encodeURIComponent(currentUserInfo.first_name + " " + currentUserInfo.last_name).substring(0, 50);
+        ticketCreationUrl += `&customfield_10108=${name}`; // Reporter's Name
+    }
+
+    const linkLabel = children ? children : "Internal ACCESS ticket";
+
+    return <Link className="btn btn-link" target="_blank" to={ticketCreationUrl}>{linkLabel}</Link>
 }

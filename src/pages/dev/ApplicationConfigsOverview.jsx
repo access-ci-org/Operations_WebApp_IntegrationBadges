@@ -1,8 +1,8 @@
-import {useRoles} from "../../contexts/PermissionContext.jsx";
+import {useUser} from "../../contexts/UserContext.jsx";
 import pkg from "../../../package.json";
 
 export default function ApplicationConfigsOverview() {
-    const {roleMap} = useRoles();
+    const {roleMap} = useUser();
 
     return <div className="container">
         <div className="row">

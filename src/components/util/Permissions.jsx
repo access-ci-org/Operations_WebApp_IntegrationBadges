@@ -1,6 +1,6 @@
 import {Outlet, useLocation, useParams} from 'react-router-dom';
 import {IntegrationRoles} from "../../contexts/constants.js";
-import {useRoles} from "../../contexts/PermissionContext.jsx";
+import {useUser} from "../../contexts/UserContext.jsx";
 import Unauthorized from "../Unauthorized.jsx";
 
 
@@ -28,7 +28,7 @@ export function BadgeMaintainer({children}) {
  * @constructor
  */
 export function ShowIfAuthorized({children, roles, resourceIds}) {
-    const {hasPermission} = useRoles();
+    const {hasPermission} = useUser();
 
     if (hasPermission({roles, resourceIds})) {
         return children;
@@ -43,7 +43,7 @@ export function ShowIfAuthorized({children, roles, resourceIds}) {
  * @constructor
  */
 export function HideIfAuthorized({children, roles, resourceIds}) {
-    const {hasPermission} = useRoles();
+    const {hasPermission} = useUser();
 
     if (!hasPermission({roles, resourceIds})) {
         return children;
@@ -61,13 +61,13 @@ export function ProtectedRouteElement({roles, children}) {
     const location = useLocation();
     const queryParams = new URLSearchParams(location.search);
 
-    const {isAuthenticated, hasPermission} = useRoles();
+    const {isAuthenticated, hasPermission} = useUser();
 
     const {resourceId} = useParams();
     let resourceIds = queryParams.getAll('resourceId');
     if (resourceId) resourceIds.push(resourceId);
 
-    if (!isAuthenticated()) {
+    if (!isAuthenticated() && window.SETTINGS.DISABLE_DASHBOARD_AUTHENTICATION === false) {
         window.location.replace("/login?next=" + window.location.pathname);
     } else if (!hasPermission({roles, resourceIds})) {
         return <Unauthorized roles={roles} resourceIds={resourceIds} />;

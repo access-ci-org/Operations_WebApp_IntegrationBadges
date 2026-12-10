@@ -8,6 +8,10 @@ export const ciderAxiosInstance = axios.create({
     baseURL: window.SETTINGS.OPERATIONS_API_BASE_URL + window.SETTINGS.OPERATIONS_API_CIDER_PATH
 });
 
+export const authorizedOperationsApiInstanceWithoutRedirect = axios.create({
+    baseURL: window.SETTINGS.OPERATIONS_API_BASE_URL
+});
+
 export const authorizedDashboardAxiosInstance = axios.create({
     baseURL: window.SETTINGS.OPERATIONS_API_BASE_URL + window.SETTINGS.OPERATIONS_API_INTEGRATION_BADGES_PATH
 });
@@ -16,6 +20,7 @@ export const authorizedDashboardAxiosInstanceWithoutRedirect = axios.create({
     baseURL: window.SETTINGS.OPERATIONS_API_BASE_URL + window.SETTINGS.OPERATIONS_API_INTEGRATION_BADGES_PATH
 });
 
+addDashboardAuthInterceptor(authorizedOperationsApiInstanceWithoutRedirect, false);
 addDashboardAuthInterceptor(authorizedDashboardAxiosInstance);
 addDashboardAuthInterceptor(authorizedDashboardAxiosInstanceWithoutRedirect, false);
 

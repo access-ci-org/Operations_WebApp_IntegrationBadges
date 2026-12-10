@@ -11,7 +11,7 @@ import {HideIfAuthorized, ShowIfAuthorized} from "../../components/util/Permissi
 import {IntegrationRoles, BadgeWorkflowStatus} from "../../contexts/constants.js";
 import BadgeStatusSummaryHeader from "../../components/staff/BadgeStatusSummaryHeader.jsx";
 import BadgeStatus from "../../components/status/BadgeStatus.jsx";
-import {useRoles} from "../../contexts/PermissionContext.jsx";
+import {useUser} from "../../contexts/UserContext.jsx";
 import {useEffectWithErrorHandling} from "../../components/util/useEffectWithErrorHandling.js";
 
 export const BadgeWorkflowStatus_VIEW_ALL = "*";
@@ -188,7 +188,7 @@ export default function ResourceBadgeStatusListing() {
                                 const resource = getResource({resourceId: resourceId});
                                 const badge = getBadge({badgeId});
 
-                                const {hasPermission} = useRoles();
+                                const {hasPermission} = useUser();
 
 
                                 let badgeActionButtonLabel = `VIEW ${resource.resource_descriptive_name}'s ${badge.name}`;
