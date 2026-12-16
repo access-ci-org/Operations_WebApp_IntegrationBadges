@@ -7,7 +7,7 @@ import React from "react";
 import parseHtmlToReact from 'html-react-parser';
 import {htmlToText} from 'html-to-text';
 
-export function BasicFormattedTextEditor({onChange, data}) {
+export function BasicFormattedTextEditor({onChange, data, ...otherProps}) {
 
     return <CKEditor
         editor={ClassicEditor}
@@ -35,6 +35,8 @@ export function BasicFormattedTextEditor({onChange, data}) {
 
             !!onChange && onChange(data);
         }}
+
+        {...otherProps}
     />
 }
 

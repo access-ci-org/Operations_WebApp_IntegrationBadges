@@ -44,11 +44,13 @@ export function RoadmapCard({resourceId, roadmapId, selected, toggle}) {
                     </p>
                 </div>
 
-                {resource && selected &&
+                {resource && roadmap && selected &&
                     <div className="w-100 p-3 text-center">
                         <Link to={`/resources/${resource.info_resourceid}/roadmaps/${roadmapId}`}
+                              aria-label={`Edit roadmap ${roadmap.name}`}
                               className="btn btn-link m-2">View</Link>
                         <Link to={`/resources/${resource.info_resourceid}/roadmaps/${roadmapId}/edit`}
+                              aria-label={`View roadmap ${roadmap.name}`}
                               className="btn btn-link m-2">Edit</Link>
                     </div>}
 
@@ -57,8 +59,9 @@ export function RoadmapCard({resourceId, roadmapId, selected, toggle}) {
                           to="https://support.access-ci.org/help-ticket">
                         Open Help Ticket
                     </Link>}
-                {!!roadmapId && !resource &&
+                {!!roadmapId && roadmap && !resource &&
                     <Link className={`${actionButtonClasses} bg-light`} target="_blank"
+                              aria-label={`View roadmap ${roadmap.name}`}
                           to={DocumentationRouteUrls.ROADMAPS + `?roadmapId=${roadmapId}`}>View
                     </Link>}
                 {!!roadmapId && !!resource && !selected &&

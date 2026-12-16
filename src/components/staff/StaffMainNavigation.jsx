@@ -19,7 +19,7 @@ export function StaffMainNavigation() {
         }
     }
 
-    return <div className="w-100">
+    return <div className="w-100" role="navigation" aria-label="Staff dashboard main navigation">
         <ul className="list-unstyled list-inline m-0 w-100 bg-white border-3 rounded-2 p-1 ps-5 pe-5">
             {staffMenus.map((menu, menuIndex) => {
                 return <li className="list-inline-item p-3" key={menuIndex}>

@@ -113,26 +113,24 @@ export default function Resource() {
         <div className="row">
             <h2 className="w-100">Overview</h2>
             <div className="w-100">
-                <div className="row">
+                <dl className="row">
                     <div className="col">
-                        <label className="text-secondary" htmlFor="resource-type">Resource Type</label>
-                        <div id="resource-type">{resource.cider_type}</div>
+                        <dt className="text-secondary">Resource Type</dt>
+                        <dd id="resource-type">{resource.cider_type}</dd>
                     </div>
                     <div className="col">
-                        <label className="text-secondary" htmlFor="resource-latest-status">Latest Status</label>
-                        <div id="resource-latest-status">{resource.latest_status}</div>
+                        <dt className="text-secondary">Latest Status</dt>
+                        <dd id="resource-latest-status">{resource.latest_status}</dd>
                     </div>
                     <div className="col">
-                        <label className="text-secondary" htmlFor="resource-id">Global Resource ID</label>
-                        <div id="resource-id">{resource.info_resourceid}</div>
+                        <dt className="text-secondary">Global Resource ID</dt>
+                        <dd id="resource-id">{resource.info_resourceid}</dd>
                     </div>
                     {roadmap && <div className="col">
-                        <label className="text-secondary" htmlFor="resource-roadmap-name">Roadmap</label>
-                        <div id="resource-roadmap-name">
-                            {roadmap.name}
-                        </div>
+                        <dt className="text-secondary">Roadmap</dt>
+                        <dd id="resource-roadmap-name">{roadmap.name}</dd>
                     </div>}
-                </div>
+                </dl>
             </div>
         </div>
         <div className="row">

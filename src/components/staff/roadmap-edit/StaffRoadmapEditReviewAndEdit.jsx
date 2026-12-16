@@ -21,7 +21,8 @@ export default function StaffRoadmapEditReviewAndEdit({roadmapData, setRoadmapDa
 
         <div className="d-flex flex-row pb-4 pt-5">
             <h2 className="fs-3 text-black fw-medium flex-fill">Associated Badges</h2>
-            <button className="btn btn-link" onClick={onClickEditBadges}>Edit</button>
+            <button className="btn btn-link" onClick={onClickEditBadges}
+                    aria-label="Edit Associated Badges">Edit</button>
         </div>
 
         <div className="row pb-5">

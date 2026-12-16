@@ -4,7 +4,12 @@ import {useTasks} from "../../../contexts/TaskContext.jsx";
 import {InlineAlert} from "../../util/InlineAlerts.jsx";
 import React from "react";
 
-export default function StaffBadgeEditReviewAndEdit({badgeData, setBadgeData, onClickEditTasks, onClickEditPrerequisiteBadges}) {
+export default function StaffBadgeEditReviewAndEdit({
+                                                        badgeData,
+                                                        setBadgeData,
+                                                        onClickEditTasks,
+                                                        onClickEditPrerequisiteBadges
+                                                    }) {
     const {getBadge} = useBadges();
     const {getTask} = useTasks();
 
@@ -35,7 +40,7 @@ export default function StaffBadgeEditReviewAndEdit({badgeData, setBadgeData, on
 
         <div className="d-flex flex-row pb-4 pt-5">
             <h2 className="text-black fs-3 fw-medium flex-fill">Associated Tasks</h2>
-            <button className="btn btn-link" onClick={onClickEditTasks}>Edit</button>
+            <button className="btn btn-link" onClick={onClickEditTasks} aria-label="Edit Associated Tasks">Edit</button>
         </div>
 
 
@@ -44,7 +49,8 @@ export default function StaffBadgeEditReviewAndEdit({badgeData, setBadgeData, on
                 Required Tasks
             </div>
             <div className="col-sm-6">
-                {requiredTasks.length === 0 && <InlineAlert variant="warning" title="WARNING" description="No associated required tasks"/>}
+                {requiredTasks.length === 0 &&
+                    <InlineAlert variant="warning" title="WARNING" description="No associated required tasks"/>}
                 {requiredTasks.map((task, taskIndex) => <div key={taskIndex}>{task.name}</div>)}
             </div>
         </div>
@@ -61,7 +67,9 @@ export default function StaffBadgeEditReviewAndEdit({badgeData, setBadgeData, on
 
         <div className="d-flex flex-row pb-4 pt-5">
             <h2 className="text-black fs-3 fw-medium flex-fill">Prerequisite Badges</h2>
-            <button className="btn btn-link" onClick={onClickEditPrerequisiteBadges}>Edit</button>
+            <button className="btn btn-link" onClick={onClickEditPrerequisiteBadges}
+                    aria-label="Edit Prerequisite Badges">Edit
+            </button>
         </div>
 
         <div className="row pt-3">

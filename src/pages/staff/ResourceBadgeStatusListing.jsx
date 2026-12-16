@@ -137,7 +137,7 @@ export default function ResourceBadgeStatusListing() {
 
                 <div className="w-100 pt-4">
                     <div className="w-100 mt-4 border border-1 rounded-2">
-                        <table className="table sortable-table">
+                        <table className="table sortable-table" aria-label="Resource integration badge statuses">
                             <thead>
                             <tr className="table-gray-100">
                                 {columns.map((column, columnIndex) => {

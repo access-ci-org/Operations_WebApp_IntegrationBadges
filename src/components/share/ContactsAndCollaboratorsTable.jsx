@@ -81,7 +81,7 @@ export default function ContactsAndCollaboratorsTable(
                     Copy ({contacts.length}) Email Addresses
                 </button>}
             </div>
-            <table className="table table-sm">
+            <table className="table table-sm" aria-label="Resource contacts">
                 <thead className="text-start">
                 <tr>
                     <th scope="col">

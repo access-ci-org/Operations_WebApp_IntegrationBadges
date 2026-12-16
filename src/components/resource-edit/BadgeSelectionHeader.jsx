@@ -22,29 +22,25 @@ export default function BadgeSelectionHeader({resourceId, roadmapId}) {
 
     return <>
         <div className="w-100 border-gray-200 border-top">
-            <div className="row bg-gray-100 rounded-3 mt-4 p-2">
+            <dl className="row bg-gray-100 rounded-3 mt-4 p-2">
                 <div className="col p-2">
                     <h2 className="fs-6 text-black mb-0 mt-1">{resource.resource_descriptive_name}</h2>
                     <div className="fw-bold text-primary"
                          aria-label="Resource Provider">{organization.organization_name}</div>
                 </div>
                 <div className="col p-2">
-                    <label className="text-secondary" htmlFor="resource-type">Resource Type</label>
-                    <div id="resource-type">{resource.cider_type}</div>
+                    <dt className="text-secondary">Resource Type</dt>
+                    <dd id="resource-type">{resource.cider_type}</dd>
                 </div>
                 <div className="col p-2">
-                    <label className="text-secondary" htmlFor="resource-id">Global Resource ID</label>
-                    <div id="resource-id">{resource.info_resourceid}</div>
+                    <dt className="text-secondary">Global Resource ID</dt>
+                    <dd id="resource-id">{resource.info_resourceid}</dd>
                 </div>
                 <div className="col p-2">
-                    <label className="text-secondary" htmlFor="resource-latest-status">Latest Status</label>
-                    <div id="resource-latest-status">{resource.latest_status}</div>
+                    <dt className="text-secondary">Latest Status</dt>
+                    <dd id="resource-latest-status">{resource.latest_status}</dd>
                 </div>
-                {/*{isRoadmapNew ? <div className="col p-2">*/}
-                {/*    <label className="text-secondary">Roadmap</label>*/}
-                {/*    <div>{roadmap.name}</div>*/}
-                {/*</div> : null}*/}
-            </div>
+            </dl>
         </div>
 
         <div className="w-100 pt-5">

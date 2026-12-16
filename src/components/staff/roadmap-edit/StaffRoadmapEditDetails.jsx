@@ -57,8 +57,8 @@ function useRoadmapInputFields({roadmapData, setRoadmapData}) {
                             onChange={onInputValueChange("name")}/>,
 
         graphic: (then) => {
-            return <div {...getRootProps()}>
-                <input {...getInputProps()} aria-labelledby={roadmapInputFieldLabelIds.graphic} />
+            return <div {...getRootProps()} aria-hidden="true" tabIndex="-1">
+                <input {...getInputProps()} aria-hidden="true"/>
                 {then(open, isDragAccept)}
             </div>;
         },
@@ -121,7 +121,7 @@ export function StaffRoadmapEditDetailsV1({roadmapData, setRoadmapData}) {
                     Drag and Drop to Upload Image <br/><br/>
                     or<br/>
                 </p>
-                <button className="btn btn-gray-200" onClick={open}>
+                <button className="btn btn-gray-200" onClick={open} aria-labelledby={roadmapInputFieldLabelIds.graphic}>
                     Browse Device
                 </button>
             </div>)}
@@ -155,7 +155,8 @@ export function StaffRoadmapEditDetailsV2({roadmapData, setRoadmapData}) {
         <div className="mb-3 row">
             <Form.Label className="col-sm-5" id={roadmapInputFieldLabelIds.roadmapId}>Roadmap id</Form.Label>
             <div className="col-sm-7">
-                <Form.Control type="text" aria-labelledby={roadmapInputFieldLabelIds.roadmapId} value={roadmapId} disabled={true}/>
+                <Form.Control type="text" aria-labelledby={roadmapInputFieldLabelIds.roadmapId} value={roadmapId}
+                              disabled={true}/>
             </div>
         </div>
         <div className="mb-3 row">
@@ -186,7 +187,8 @@ export function StaffRoadmapEditDetailsV2({roadmapData, setRoadmapData}) {
                             Drag and Drop to Upload Image <br/>
                             or
                         </p>
-                        <button className="btn btn-gray-200 text-decoration-underline" onClick={open}>
+                        <button className="btn btn-gray-200 text-decoration-underline" onClick={open}
+                                aria-labelledby={roadmapInputFieldLabelIds.graphic}>
                             Browse Device
                         </button>
                     </div>

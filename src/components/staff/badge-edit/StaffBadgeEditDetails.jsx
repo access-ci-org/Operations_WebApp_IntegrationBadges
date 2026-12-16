@@ -65,8 +65,8 @@ function useBadgeInputFields({badgeData, setBadgeData}) {
             onChange={onFormattedTextInputValueChange("resource_provider_summary")}/>,
 
         graphic: (then) => {
-            return <div {...getRootProps()}>
-                <input {...getInputProps()} aria-labelledby={badgeInputFieldLabelIds.graphic}/>
+            return <div {...getRootProps()} tabIndex="-1" aria-hidden="true">
+                <input {...getInputProps()} aria-hidden="true"/>
                 {then(open, isDragAccept)}
             </div>;
         },
@@ -131,7 +131,8 @@ export function StaffBadgeEditDetailsV1({badgeData, setBadgeData}) {
                     Drag and Drop to Upload Image <br/><br/>
                     or<br/>
                 </p>
-                <button className="btn btn-gray-200" onClick={open}>
+                <button className="btn btn-gray-200" onClick={open}
+                        aria-labelledby={badgeInputFieldLabelIds.graphic}>
                     Browse Device
                 </button>
             </div>)}
@@ -197,7 +198,8 @@ export function StaffBadgeEditDetailsV2({badgeData, setBadgeData}) {
                             Drag and Drop to Upload Image <br/>
                             or
                         </p>
-                        <button className="btn btn-gray-200 text-decoration-underline" onClick={open}>
+                        <button className="btn btn-gray-200 text-decoration-underline" onClick={open}
+                                aria-labelledby={badgeInputFieldLabelIds.graphic}>
                             Browse Device
                         </button>
                     </div>
@@ -218,12 +220,14 @@ export function StaffBadgeEditDetailsV2({badgeData, setBadgeData}) {
         </div>
 
         <div className="mb-3 row">
-            <Form.Label className="col-sm-5" id={badgeInputFieldLabelIds.default_badge_access_url_label}>Badge Label</Form.Label>
+            <Form.Label className="col-sm-5" id={badgeInputFieldLabelIds.default_badge_access_url_label}>Badge
+                Label</Form.Label>
             <div className="col-sm-7">{badgeInputFields.default_badge_access_url_label}</div>
         </div>
 
         <div className="mb-3 row">
-            <Form.Label className="col-sm-5" id={badgeInputFieldLabelIds.default_badge_access_url}>Badge URL </Form.Label>
+            <Form.Label className="col-sm-5" id={badgeInputFieldLabelIds.default_badge_access_url}>Badge
+                URL </Form.Label>
             <div className="col-sm-7">{badgeInputFields.default_badge_access_url}</div>
         </div>
     </div>
