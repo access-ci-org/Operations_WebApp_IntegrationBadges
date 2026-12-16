@@ -23,7 +23,7 @@ export const IntegrationRoles = {
     IMPLEMENTER: "implementer",
     ROADMAP_MAINTAINER: "roadmap.maintainer",
     BADGE_MAINTAINER: "badge.maintainer",
-    STAFF: "staff"
+    STAFF: "all.staff"
 }
 
 export const ResourceIntegrationStatus = {
