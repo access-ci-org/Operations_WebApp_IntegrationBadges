@@ -14,11 +14,13 @@ The general format of entries is:
     - All
 2. [fix] Change the staff role to "all.staff" (CTT-871)
     - All
+3. [dependency] https://github.com/access-ci-org/Operations_Warehouse_Django/pull/106
 
 ## v1.27.1 2026-12-10 dinukadesilva
 
 1. [fix] Enabling the user details to pre-populated on the support tickets (CTT-1148)
     - All
+2. [dependency] https://github.com/access-ci-org/Operations_Warehouse_Django/pull/108
 
 ## v1.26.2 2026-11-03 dinukadesilva
 
